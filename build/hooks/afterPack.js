@@ -2,6 +2,7 @@ import { signAppWithVMP } from "./components/castlabs-evs.js";
 import { createNotarizationApiKeyFile } from "./components/notarization.js";
 import { copyAssetsCar } from "./components/macos.js";
 import { compileDockTilePlugin } from "./components/dock-tile-plugin.js";
+import { setMinimumSystemVersion } from "./components/minimum-system-version.js";
 import fs from "fs";
 import path from "path";
 
@@ -12,6 +13,11 @@ export async function handler(context) {
   // Header
   console.log("\n---------");
   console.log("Executing afterPack hook");
+
+  // macOS needs to tell the updater which macOS versions can run the app
+  if (context.electronPlatformName === "darwin") {
+    setMinimumSystemVersion(context);
+  }
 
   // macOS needs to add the Assets.car containing the Liquid Glass icon
   if (process.platform === "darwin") {
