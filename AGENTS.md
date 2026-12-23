@@ -25,7 +25,7 @@ Standard dev commands are in `package.json`. Quick reference:
 
 ### Running the Electron app in headless / cloud environments
 
-- The `postinstall` script (`electron-builder install-app-deps`) rebuilds native modules automatically during `bun install`.
+- The `postinstall` script downloads the Electron binary (`install-electron`) and rebuilds native modules (`electron-builder install-app-deps`) automatically during `bun install`.
 
 ### Before pushing changes
 

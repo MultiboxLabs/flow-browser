@@ -23,7 +23,7 @@ export interface AssertCredentialJsonResponse {
     clientDataJSON: string;
     authenticatorData: string;
     signature: string;
-    userHandle: string;
+    userHandle?: string;
   };
   authenticatorAttachment: "platform";
   clientExtensionResults: {
@@ -86,7 +86,7 @@ export class Fido2Utils {
         clientDataJSON: result.clientDataJSON,
         authenticatorData: result.authenticatorData,
         signature: result.signature,
-        userHandle: result.userHandle
+        userHandle: result.userHandle ?? undefined
       },
       authenticatorAttachment: "platform",
       clientExtensionResults,

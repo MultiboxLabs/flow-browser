@@ -248,7 +248,7 @@ class TabsController extends TypedEventEmitter<TabsControllerEvents> {
         }
       } catch (error) {
         console.error("Failed to get last used space:", error);
-        throw new Error("Could not determine space ID for new tab");
+        throw new Error("Could not determine space ID for new tab", { cause: error });
       }
     }
 

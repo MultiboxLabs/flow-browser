@@ -55,7 +55,7 @@ function normalizeHistoryEntry(entry: BrowsingHistoryEntry): NormalizedHistoryEn
   }
 
   let hostname = "";
-  let pathAndQuery = "";
+  let pathAndQuery: string;
 
   try {
     const parsed = new URL(entry.url);

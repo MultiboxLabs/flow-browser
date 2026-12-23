@@ -116,7 +116,7 @@ class DataStore {
       }
 
       // Update data
-      let newData: AccessResult = null;
+      let newData: AccessResult;
       try {
         newData = await callback(oldData);
       } catch (error) {

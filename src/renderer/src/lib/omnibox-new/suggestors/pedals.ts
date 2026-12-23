@@ -56,7 +56,7 @@ export function getPedalSuggestions(trimmedInput: string): OmniboxSuggestion[] {
     }
 
     if (bestSimilarity > SIMILARITY_THRESHOLD) {
-      let relevance = 0;
+      let relevance: number;
       if (bestSimilarity > 0.85) {
         // If similarity is between 0.85 and 1, relevance should be between 600 and 700
         relevance = mapRange(bestSimilarity, 0.85, 1, 600, 700);

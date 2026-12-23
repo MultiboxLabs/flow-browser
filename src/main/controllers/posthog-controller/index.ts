@@ -85,9 +85,7 @@ class PosthogController {
    */
   public async captureException(error: string, properties?: Record<string, unknown>): Promise<void> {
     const identifier = await this.getPosthogIdentifier();
-    this.client.captureException(error, identifier, {
-      ...properties
-    });
+    this.client.captureException(error, { distinctId: identifier, properties });
   }
 
   /**

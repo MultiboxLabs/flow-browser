@@ -201,15 +201,8 @@ function wrapAPI<T extends object>(
     if (typeof value === "function") {
       // @ts-expect-error: annoying little type inconsistancies
       wrappedAPI[key] = (...args: unknown[]) => {
-        let noPermission = false;
-
-        if (overridePermissions?.[key]) {
-          noPermission = !hasPermission(overridePermissions[key]);
-        } else {
-          noPermission = !hasPermission(permission);
-        }
-
-        if (noPermission) {
+        const requiredPermission = overridePermissions?.[key] ?? permission;
+        if (!hasPermission(requiredPermission)) {
           throw new Error(`Permission denied: flow.${permission}.${key}()`);
         }
 

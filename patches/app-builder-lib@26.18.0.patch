@@ -1,8 +1,7 @@
-diff --git a/out/macPackager.js b/out/macPackager.js
-index 3738c0023feec567c29f31b194252968a5b3b0d4..c3cb19a73a397fef4c59fa45dadc2e51abb20c4a 100644
---- a/out/macPackager.js
-+++ b/out/macPackager.js
-@@ -296,7 +296,6 @@ class MacPackager extends platformPackager_1.PlatformPackager {
+diff --git a/out/mac/MacTargetHelper.js b/out/mac/MacTargetHelper.js
+--- a/out/mac/MacTargetHelper.js
++++ b/out/mac/MacTargetHelper.js
+@@ -96,7 +96,6 @@ class MacTargetHelper {
                      }
                  }
                  return (file.endsWith(".kext") ||

@@ -128,16 +128,15 @@ export function simplifyUrl(url: string): string {
     hostname = hostname.slice(4);
   }
 
-  let shortenedURL = hostname;
-
   const isHttp = ["http:", "https:"].includes(parsedUrl.protocol);
   if (isHttp) {
-    return shortenedURL;
-  } else if (!isHttp && parsedUrl.hostname) {
+    return hostname;
+  }
+
+  if (parsedUrl.hostname) {
     parsedUrl.pathname = "";
     parsedUrl.search = "";
     parsedUrl.hash = "";
-    shortenedURL = parsedUrl.toString();
   }
 
   return parsedUrl.toString();

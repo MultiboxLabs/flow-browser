@@ -29,7 +29,6 @@ function stripSleepEntries(
   navHistoryIndex: number
 ): { navHistory: NavigationEntry[]; navHistoryIndex: number } {
   const filtered: NavigationEntry[] = [];
-  let adjustedIndex = navHistoryIndex;
   let removedBeforeIndex = 0;
 
   for (let i = 0; i < navHistory.length; i++) {
@@ -45,7 +44,7 @@ function stripSleepEntries(
     filtered.push(navHistory[i]);
   }
 
-  adjustedIndex = navHistoryIndex - removedBeforeIndex;
+  let adjustedIndex = navHistoryIndex - removedBeforeIndex;
 
   // Clamp to valid range
   if (filtered.length === 0) {

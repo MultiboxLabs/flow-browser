@@ -224,7 +224,7 @@ export class WebauthnUtils {
       authenticatorData: Fido2Utils.stringToBuffer(result.authenticatorData),
       clientDataJSON: Fido2Utils.stringToBuffer(result.clientDataJSON),
       signature: Fido2Utils.stringToBuffer(result.signature),
-      userHandle: Fido2Utils.stringToBuffer(result.userHandle)
+      userHandle: result.userHandle !== null ? Fido2Utils.stringToBuffer(result.userHandle) : null
     };
 
     const extensionResults: AuthenticationExtensionsClientOutputs = {};

@@ -39,7 +39,7 @@ function normalizeOpenTab(tab: TabData): NormalizedOpenTab {
   const titleLower = title.toLowerCase();
   const urlLower = tab.url.trim().toLowerCase();
   const displayUrlLower = generateTitleFromUrl(tab.url).toLowerCase();
-  let hostname = "";
+  let hostname: string;
 
   try {
     const parsed = new URL(tab.url);

@@ -7,10 +7,10 @@ import { knex, Knex } from "knex";
 import { net, Session } from "electron";
 import { createHash } from "crypto";
 import { FLOW_DATA_DIR } from "./paths";
-import sharp from "sharp";
+import sharp, { type Sharp } from "sharp";
 import { debugError, debugPrint } from "./output";
 import { FLAGS } from "@/modules/flags";
-import { parseICO } from "icojs";
+import { decodeIco } from "icojs";
 
 const dbPath = path.join(FLOW_DATA_DIR, "favicons.db");
 
@@ -191,12 +191,12 @@ initDatabaseWithRetry();
  * @param isIco Whether the image is an ICO file
  * @returns A Sharp object
  */
-async function processIconImage(faviconData: Buffer, url: string, isIco: boolean): Promise<sharp.Sharp | null> {
+async function processIconImage(faviconData: Buffer, url: string, isIco: boolean): Promise<Sharp | null> {
   try {
     if (isIco) {
       debugPrint("FAVICONS", `Processing ICO file with icojs and sharp for ${url}`);
 
-      const images = await parseICO(faviconData, "image/png");
+      const images = await decodeIco(faviconData, "image/png");
       if (images.length === 0) {
         debugError("FAVICONS", `No images found in ICO file for ${url}`);
         return null;

@@ -17,5 +17,6 @@ export function transformPathForRequest(request: Request) {
   const url = URL.parse(request.url);
   // 'unknown-hostname' as default hostname to prevent weird behaviors when no hostname is present
   const hostname = url?.hostname ?? "unknown-hostname";
-  return `/${hostname}${realPath}`;
+  // Routes don't match trailing slashes, so the root path is just the hostname
+  return realPath === "/" ? `/${hostname}` : `/${hostname}${realPath}`;
 }
