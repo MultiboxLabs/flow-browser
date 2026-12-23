@@ -43,6 +43,7 @@
         "@types/d3-drag": "^3.0.7",
         "@types/d3-selection": "^3.0.14",
         "@types/jju": "^1.4.5",
+        "@types/js-yaml": "^4.0.9",
         "@types/node": "^24.19.5",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
@@ -64,6 +65,7 @@
         "eslint-plugin-react-refresh": "^0.5.8",
         "hono": "^5.0.4",
         "jju": "^1.4.0",
+        "js-yaml": "^4.3.3",
         "lucide-react": "^1.94.0",
         "motion": "^15.0.3",
         "node-abi": "^4.45.0",
@@ -713,6 +715,8 @@
     "@types/jju": ["@types/jju@1.4.5", "", {}, "sha512-5Yx4wOq3X+xArOlyZcuAK1Pli4vW0E6nQ6UC8jWdbcY5OlBsoElFTOf4kggYKls/NCHdShAK6UR8NRSQARUNfQ=="],
 
     "@types/js-cookie": ["@types/js-cookie@3.0.6", "", {}, "sha512-wkw9yd1kEXOPnvEeEV1Go1MmxtBJL0RR79aOTAApecWFVu7w0NNXNqhcWgvw2YgZDYadliXkl14pa3WXw5jlCQ=="],
+
+    "@types/js-yaml": ["@types/js-yaml@4.0.9", "", {}, "sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg=="],
 
     "@types/json-schema": ["@types/json-schema@7.0.15", "", {}, "sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA=="],
 

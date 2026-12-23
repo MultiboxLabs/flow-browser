@@ -31,6 +31,7 @@
     "script:generate-frontend-routes": "bun run scripts/frontend-routes-generator/generator.ts --run-as-script",
     "script:prune-frontend-routes": "bun run scripts/frontend-routes-generator/pruner.ts",
     "script:sync-bangs": "bun run scripts/sync-bangs.ts",
+    "script:merge-mac-update-info": "bun run scripts/merge-mac-update-info.ts",
     "postinstall": "install-electron && electron-builder install-app-deps",
     "reset": "rm -rf dist && rm -rf out && rm -rf yalc.lock && rm -rf .yalc && rm -rf node_modules && bun pm cache rm && echo 'Reset complete!'"
   },
@@ -76,6 +77,7 @@
     "@types/d3-drag": "^3.0.7",
     "@types/d3-selection": "^3.0.14",
     "@types/jju": "^1.4.5",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -97,6 +99,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "hono": "^5.0.4",
     "jju": "^1.4.0",
+    "js-yaml": "^4.3.3",
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
     "node-abi": "^4.45.0",
