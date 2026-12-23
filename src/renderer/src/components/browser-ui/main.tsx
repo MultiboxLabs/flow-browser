@@ -33,6 +33,8 @@ import { TargetUrlIndicator } from "@/components/browser-ui/target-url-indicator
 import { FindInPage } from "@/components/browser-ui/find-in-page";
 import { PasskeyConditionalUI } from "@/components/browser-ui/passkey-conditional-ui";
 import { WebPrompts } from "@/components/browser-ui/web-prompts";
+import { UnsupportedNotice } from "@/components/browser-ui/unsupported-notice";
+import { useUnsupportedNotice } from "@/hooks/use-unsupported-notice";
 import { PasskeysRequestProvider } from "@/components/providers/passkeys-request-provider";
 import { ActivePromptsProvider } from "@/components/providers/active-prompts-provider";
 import { NavigationControls } from "@/components/browser-ui/browser-sidebar/_components/navigation-controls";
@@ -237,12 +239,18 @@ function InternalBrowserUI({ isReady, type }: { isReady: boolean; type: BrowserU
 
   const hasSidebar = type === "main";
 
+  const unsupportedNotice = useUnsupportedNotice(type === "main");
+
   return (
     <FullscreenGuard>
       <MinimalToastProvider anchorRef={browserContentAnchorRef} sidebarSide={attachedDirection}>
         <ActionsProvider>
           <WindowTitle />
-          <AutoNewTab isReady={isReady} />
+          {/* Wait for the notice, so the omnibox doesn't open underneath it */}
+          <AutoNewTab isReady={isReady && unsupportedNotice.status === "hidden"} />
+          {unsupportedNotice.status === "visible" && (
+            <UnsupportedNotice onOpenLink={unsupportedNotice.openLink} onDismiss={unsupportedNotice.dismiss} />
+          )}
           <div
             className={cn(
               "w-screen h-screen overflow-hidden",

@@ -4,6 +4,7 @@ import "@/ipc/app/extensions";
 import "@/ipc/app/updates";
 import "@/ipc/app/shortcuts";
 import "@/ipc/app/window-controls";
+import "@/ipc/app/unsupported-notice";
 
 // Browser APIs
 import "@/ipc/browser/browser";

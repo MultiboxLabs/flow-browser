@@ -32,4 +32,19 @@ export interface FlowAppAPI {
    * Gets the default browser
    */
   getDefaultBrowser: () => Promise<boolean>;
+
+  /**
+   * Whether to show the notice that Flow is unsupported
+   */
+  shouldShowUnsupportedNotice: () => Promise<boolean>;
+
+  /**
+   * Permanently dismisses the notice that Flow is unsupported
+   */
+  dismissUnsupportedNotice: () => Promise<void>;
+
+  /**
+   * Called when any window dismisses the notice that Flow is unsupported
+   */
+  onUnsupportedNoticeDismissed: (callback: () => void) => () => void;
 }

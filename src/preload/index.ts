@@ -568,6 +568,15 @@ const appAPI: FlowAppAPI = {
   getDefaultBrowser: async () => {
     return ipcRenderer.invoke("app:get-default-browser");
   },
+  shouldShowUnsupportedNotice: async () => {
+    return ipcRenderer.invoke("unsupported-notice:should-show");
+  },
+  dismissUnsupportedNotice: async () => {
+    return ipcRenderer.invoke("unsupported-notice:dismiss");
+  },
+  onUnsupportedNoticeDismissed: (callback: () => void) => {
+    return listenOnIPCChannel("unsupported-notice:on-dismissed", callback);
+  },
 
   // Special Exception: This is allowed for all pages everywhere.
   getPlatform: () => {

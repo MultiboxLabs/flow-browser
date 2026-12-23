@@ -48,6 +48,7 @@ export type UILayerValue = (typeof UILayer)[keyof typeof UILayer];
 // For LayerManager
 export const zIndexes = {
   // Overlays
+  appNotice: 110,
   omnibox: 100,
   popover: 99,
   floatingSidebar: 30,
@@ -70,6 +71,7 @@ export type LayerType = keyof typeof zIndexes;
 
 export const focusPriorities = {
   // Overlays
+  appNotice: 110,
   omnibox: 100,
   popover: 99,
   floatingSidebar: 0,
@@ -90,6 +92,9 @@ export const focusPriorities = {
 
 export function createModalTo(layerType: LayerType) {
   switch (layerType) {
+    case "appNotice":
+      // App notices are modal to the whole window
+      return () => true;
     case "popover":
       return (zIndex: number) => {
         if (zIndex === zIndexes.omnibox) {
